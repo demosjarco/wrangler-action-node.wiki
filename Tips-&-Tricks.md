@@ -1,6 +1,44 @@
-TODO
-
 # Performance
+
+1. Install wrangler as a dev dependency
+    > ```pwsh
+    > npm install --save-dev wrangler
+    > ```
+    > or
+    > ```pwsh
+    > yarn add --dev wrangler
+    > ```
+2. Make sure your lock file (`package-lock.json` or `yarn.lock`) is committed
+3. Make sure [`cache`](https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md#caching-packages-data) is set in `actions/setup-node`
+    > ```yaml
+    > ...
+    > - uses: actions/setup-node@v3
+    >   with:
+    >     node-version: ...
+    >     cache: npm
+    > ...
+    > ```
+    > or
+    > ```yaml
+    > ...
+    > - uses: actions/setup-node@v3
+    >   with:
+    >     node-version: ...
+    >     cache: yarn
+    > ...
+    > ```
+4. Install all your packages based on the lock file some point after `actions/setup-node` but before `demosjarco/wrangler-action-node`
+    > ```pwsh
+    > npm clean-install
+    > ```
+    > or
+    > ```pwsh
+    > yarn install --immutable
+    > ```
+
+    * don't put these commands on `preCommands` either
+
+      > The reason is that `npm install --save-dev wrangler` (the initial command internally to the action) triggers network request to the rpm repo to get package details, then proceeds to install. If done after lock file install, it doesn't trigger network request and immediately returns success. Saves ~10 seconds.
 
 # Setup
 
