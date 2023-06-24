@@ -1,3 +1,3 @@
-Welcome to the wrangler-action-node wiki!
+Welcome to the Wrangler GitHub Action (Node Edition) wiki!
 
-* TODO
+Use the links in the navigation to find the page you're looking for.
